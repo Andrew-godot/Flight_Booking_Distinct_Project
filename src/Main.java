@@ -1,4 +1,4 @@
-// Imports the four classes from directory tables
+// Imports the four classes from the directory named tables
 import tables.Booking;
 import tables.Customer;
 import tables.Flight;
@@ -15,9 +15,9 @@ public class Main {
 
         Scanner input = new Scanner(System.in); // Creates a scanner object named input
 
-        String adminPassword = "admin1234"; // Sets the adminPassword as admin1234
+        String adminPassword = "admin1234"; // Admin password
 
-        int choice = 0; // Initializes variable choice as 0
+        int choice = 0;
 
         // Initializes boolean variables
         boolean registered = false; // Used for checking if the user has registered or not
@@ -33,7 +33,7 @@ public class Main {
 
             choice = getIntegerInput(input); // Calls method getIntegerInput with input being passed in as parameter
 
-            // Runs this code if the user input is greater than 1 or less than 3
+            // Runs this code if choice is less than 1 or greater than 3
             while (choice < 1 || choice > 3) {
                 System.out.println("Invalid input, please try again");
                 System.out.println("1: Admin Login\n2: User Area\n3: Exit");
@@ -51,17 +51,13 @@ public class Main {
 
                     System.out.println("Admin password correct");
 
-                    int selection = 0; // Initializes variable selection as 0
+                    int selection = 0;
 
                     // Creates an admin object for each class for the database
                     Customer customerAdmin = new Customer();
                     Booking bookingAdmin = new Booking();
                     Flight flightAdmin = new Flight();
                     Route routeAdmin = new Route();
-
-
-
-
 
                     // ----- ADMIN -----
 
@@ -75,7 +71,7 @@ public class Main {
 
                         if (selection == 1) {
 
-                            int adminSelection = 0; // Initializes variable adminSelection as 0
+                            int adminSelection = 0;
 
                             while (adminSelection != 4) { // While loop will run while the adminSelection variable is not 4
 
@@ -99,7 +95,7 @@ public class Main {
 
                         } else if (selection == 2) {
 
-                            int adminSelection = 0; // Initializes variable adminSelection as 0
+                            int adminSelection = 0;
 
                             while (adminSelection != 4) { // While loop will run while the adminSelection variable is not 4
 
@@ -123,7 +119,7 @@ public class Main {
 
                         } else if (selection == 3) {
 
-                            int adminSelection = 0; // Initializes variable adminSelection as 0
+                            int adminSelection = 0;
 
                             while (adminSelection != 5) { // While loop will run while the adminSelection variable is not 5
 
@@ -150,7 +146,7 @@ public class Main {
 
                         } else if (selection == 4) {
 
-                            int adminSelection = 0; // Initializes variable adminSelection as 0
+                            int adminSelection = 0;
 
                             while (adminSelection != 5) { // While loop will run while the adminSelection variable is not 5
 
@@ -181,17 +177,13 @@ public class Main {
                     System.out.println("Admin password invalid"); // Displays only if admin password entered does not match adminPassword variable
                 }
 
-                break;
-
-
-
-
+                break; // Runs if adminSelection = 5 (breaks out of the while loop and goes back to the previous one)
 
                 // ----- CUSTOMER -----
 
             } else if (choice == 2) {
 
-                int selection = 0; // Initializes variable Selection as 0
+                int selection = 0;
 
                 while (selection != 3 && !login) { // while loop will run while the selection variable is not 3 and login boolean variable is false
 
@@ -202,6 +194,7 @@ public class Main {
                     System.out.println("1: Register\n2: Login\n3: Exit");
                     selection = getIntegerInput(input); // Calls method getIntegerInput with input being passed in as parameter
 
+                    // Runs this code if selection is less than 1 or greater than 3
                     while (selection < 1 || selection > 3) {
                         System.out.println("Input not valid, please try again");
                         System.out.println("1: Register\n2: Login\n3: Exit");
@@ -240,15 +233,11 @@ public class Main {
                     }
                 }
 
-
-
-
-
                 // ----- BOOKING -----
 
                 while (login) {
 
-                    Booking book = new Booking();
+                    Booking book = new Booking(); // Creates object book of class Booking
 
                     // BOOKING MENU SYSTEM
                     System.out.println("<--------- BOOKING SYSTEM --------->");
@@ -263,7 +252,7 @@ public class Main {
 
                     if (selection == 1) {
 
-                        book = new Booking();
+                        book = new Booking(); // Creates another Booking object and reassigns the reference
 
                         boolean bookingValid = book.getBookingData(); // Initializes bookingValid as boolean variable, calls getBookingData and stores the result in the variable
 

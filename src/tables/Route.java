@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 import static data.GlobalData.getIntegerInput;
 
+// Route Class
 public class Route {
 
     // Attributes
@@ -34,13 +35,13 @@ public class Route {
         this.midStopTwo = "null";
     }
 
-    Scanner input = new Scanner(System.in);
+    Scanner input = new Scanner(System.in); // Creates a Scanner object named input
 
     // Methods
     // Retrieves the route data entered by the admin and adds it to the RouteData.csv file (ADMIN ONLY)
     public void addRouteData() {
 
-        File file = new File("Output/RouteData.csv");
+        File file = new File("Output/RouteData.csv"); // Creates a File object named file and sets it to RouteData.csv
 
         System.out.println("Enter the route information in the following format:");
         System.out.println("routeID,departFrom,arriveAt,midStopOne,midStopTwo");
@@ -67,6 +68,7 @@ public class Route {
 
         try (PrintWriter writer = new PrintWriter(new FileWriter(file, true))) {
 
+            // If file is empty, write header
             if (writeHeader) {
                 System.out.println("Writing CSV header...");
                 writer.println("routeID,departFrom,arriveAt,midStopOne,midStopTwo");
@@ -83,7 +85,7 @@ public class Route {
     // Edits existing route data (ADMIN ONLY)
     public void editRouteData() {
 
-        ArrayList<String> routes = new ArrayList<>();
+        ArrayList<String> routes = new ArrayList<>(); // Creates ArrayList of type String named routes
 
         try {
             File file = new File("Output/RouteData.csv");
