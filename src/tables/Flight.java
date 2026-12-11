@@ -99,7 +99,7 @@ public class Flight {
                 flights.add(reader.nextLine());
             }
 
-            reader.close();
+            reader.close(); // Close reader
 
             System.out.print("Enter the flight ID: ");
             this.flightID = input.nextLine();
